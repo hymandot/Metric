@@ -1,0 +1,164 @@
+{
+  "seed": 82421,
+  "trials_per_amplitude": 2000,
+  "reference_image_points_px": [
+    [
+      299,
+      208
+    ],
+    [
+      1083,
+      135
+    ],
+    [
+      1191,
+      736
+    ],
+    [
+      346,
+      847
+    ]
+  ],
+  "exact": {
+    "width_mm": {
+      "expected": 30.0,
+      "observed": 30.000000000000007,
+      "relative_error_percent": 2.3684757858670007e-14
+    },
+    "height_mm": {
+      "expected": 20.0,
+      "observed": 20.000000000000007,
+      "relative_error_percent": 3.552713678800501e-14
+    },
+    "perimeter_mm": {
+      "expected": 100.0,
+      "observed": 100.00000000000004,
+      "relative_error_percent": 4.263256414560601e-14
+    },
+    "area_mm2": {
+      "expected": 600.0,
+      "observed": 600.0000000000005,
+      "relative_error_percent": 7.579122514774403e-14
+    },
+    "angle_deg": {
+      "expected": 90.0,
+      "observed": 90.0,
+      "relative_error_percent": 0.0
+    }
+  },
+  "reference_jitter_uniform_independent_px": {
+    "1": {
+      "accepted": 2000,
+      "rejected": 0,
+      "absolute_relative_error_percent": {
+        "width_mm": {
+          "median": 0.05406847344082995,
+          "p95": 0.14619825329415134,
+          "max": 0.21959675719161945
+        },
+        "height_mm": {
+          "median": 0.0692366305647596,
+          "p95": 0.1871673315699711,
+          "max": 0.2944970850626838
+        },
+        "perimeter_mm": {
+          "median": 0.03884210408703126,
+          "p95": 0.11084101778241828,
+          "max": 0.19647902376136983
+        },
+        "area_mm2": {
+          "median": 0.08047532018981465,
+          "p95": 0.229360297286766,
+          "max": 0.38767473805728514
+        },
+        "angle_deg": {
+          "median": 0.06533413223482713,
+          "p95": 0.17887735802171376,
+          "max": 0.29160483984212093
+        }
+      }
+    },
+    "2": {
+      "accepted": 2000,
+      "rejected": 0,
+      "absolute_relative_error_percent": {
+        "width_mm": {
+          "median": 0.1081124203682234,
+          "p95": 0.2930239204666372,
+          "max": 0.4401284063908051
+        },
+        "height_mm": {
+          "median": 0.13849096019298734,
+          "p95": 0.3738506656419877,
+          "max": 0.5907648067483962
+        },
+        "perimeter_mm": {
+          "median": 0.07755128693656843,
+          "p95": 0.2218233725783932,
+          "max": 0.3937060687846383
+        },
+        "area_mm2": {
+          "median": 0.1609793527051219,
+          "p95": 0.45790348053121754,
+          "max": 0.7775589693571685
+        },
+        "angle_deg": {
+          "median": 0.1307637608805281,
+          "p95": 0.357615357095543,
+          "max": 0.5840538615493863
+        }
+      }
+    },
+    "5": {
+      "accepted": 2000,
+      "rejected": 0,
+      "absolute_relative_error_percent": {
+        "width_mm": {
+          "median": 0.2704030390534425,
+          "p95": 0.7313274643042682,
+          "max": 1.1073942211991294
+        },
+        "height_mm": {
+          "median": 0.34505760462855584,
+          "p95": 0.9312834028204396,
+          "max": 1.490349631522836
+        },
+        "perimeter_mm": {
+          "median": 0.1939265473707792,
+          "p95": 0.5516184031331043,
+          "max": 0.989919400773232
+        },
+        "area_mm2": {
+          "median": 0.4030859231196473,
+          "p95": 1.144062097391505,
+          "max": 1.960639086615288
+        },
+        "angle_deg": {
+          "median": 0.3278806918405527,
+          "p95": 0.8923243930333981,
+          "max": 1.4664924013863216
+        }
+      }
+    }
+  },
+  "controlled_transform_grid_recovery": [
+    {
+      "perspective_strength": 0.001,
+      "points": 300,
+      "max_euclidean_error_mm": 5.859285502108464e-14,
+      "warnings": ""
+    },
+    {
+      "perspective_strength": 0.004,
+      "points": 300,
+      "max_euclidean_error_mm": 1.013769198250733e-13,
+      "warnings": ""
+    },
+    {
+      "perspective_strength": 0.011,
+      "points": 300,
+      "max_euclidean_error_mm": 1.1161756257935146e-13,
+      "warnings": "Strong perspective distortion amplifies point-placement errors."
+    }
+  ]
+}

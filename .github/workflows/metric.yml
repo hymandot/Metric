@@ -1,0 +1,64 @@
+name: Test and package Metric
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  QT_QPA_PLATFORM: offscreen
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+
+jobs:
+  verify:
+    name: ${{ matrix.os }} testing
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            python: "3.12.14"
+          - os: windows-2022
+            python: "3.12.10"
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Check dependency compatibility
+        run: python -m pip check
+      - name: Check formatting and lint
+        run: |
+          python -m ruff format --check .
+          python -m ruff check .
+      - name: Run numerical, persistence, export, and GUI tests
+        run: python -m pytest
+      - name: Reproduce synthetic validation
+        run: python -m scripts.validate --json build-results/synthetic-validation.json
+      - name: Record process timings and peak memory
+        run: python -m scripts.benchmark --runs 3 --json build-results/benchmark.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: metric-validation-${{ matrix.os }}
+          path: build-results/*.json
+          if-no-files-found: error
+      - name: Build and smoke-test portable Windows ZIP
+        if: runner.os == 'Windows'
+        run: python -m scripts.package
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Windows'
+        with:
+          name: Metric-1.0.0-Windows-x64
+          path: dist/Metric-1.0.0-Windows-x64.zip
+          if-no-files-found: error

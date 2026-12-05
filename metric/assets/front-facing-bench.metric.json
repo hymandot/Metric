@@ -1,0 +1,66 @@
+{
+  "format": "metric-session",
+  "version": 1,
+  "image": {
+    "path": "front-facing-bench.jpg",
+    "sha256": "40ec9160a3a9f83fec12bd3ac9e072b63bfde04b8ae13b7475b2b176e33789e8",
+    "width": 1001,
+    "height": 601
+  },
+  "unit": "mm",
+  "calibration": {
+    "mode": "scale",
+    "points": [
+      [
+        100.0,
+        17.0
+      ],
+      [
+        900.0,
+        17.0
+      ]
+    ],
+    "width_mm": 80.0,
+    "height_mm": null
+  },
+  "annotations": [
+    {
+      "id": "8e5272de65a94f2cbab9069ac64b4cde",
+      "kind": "line",
+      "name": "Mounting pitch",
+      "points": [
+        [
+          267,
+          159
+        ],
+        [
+          733,
+          159
+        ]
+      ]
+    },
+    {
+      "id": "4429128214724a428a3533611e4c40d6",
+      "kind": "polygon",
+      "name": "Pocket footprint",
+      "points": [
+        [
+          350,
+          200
+        ],
+        [
+          650,
+          200
+        ],
+        [
+          650,
+          400
+        ],
+        [
+          350,
+          400
+        ]
+      ]
+    }
+  ]
+}
