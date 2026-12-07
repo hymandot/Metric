@@ -430,10 +430,10 @@ class MainWindow(QMainWindow):
         shortcut.activated.connect(action)
         self.shortcuts.append(shortcut)
 
-    def replace_workspace(self, photo, state=None, *, sample=False, path=None):
+    def replace_workspace(self, photo, state=None, *, sample=False, path=None, relinked=False):
         self.photo, self.sample, self.session_path = photo, sample, path
         self.history.reset(state)
-        self.saved_state = self.state
+        self.saved_state = None if relinked else self.state
         self.selection = None
         self.tool = "select"
         self.message = ""
@@ -501,20 +501,22 @@ class MainWindow(QMainWindow):
             except RelinkRequired as exc:
                 missing = str(exc)
             except SessionError as exc:
-                QApplication.restoreOverrideCursor()
-                self.error(str(exc))
-                return
+                missing = None
+                error = str(exc)
             else:
-                QApplication.restoreOverrideCursor()
                 break
-            QApplication.restoreOverrideCursor()
+            finally:
+                QApplication.restoreOverrideCursor()
+            if missing is None:
+                self.error(error)
+                return
             replacement, _ = QFileDialog.getOpenFileName(
                 self, f"Locate original image — {missing}", str(path.parent), IMAGE_FILTER
             )
             if not replacement:
                 return
         self.last_folder = str(path.parent)
-        self.replace_workspace(photo, state, path=path)
+        self.replace_workspace(photo, state, path=path, relinked=replacement is not None)
         self.notify(
             "Session reopened." if replacement is None else "Source image relinked. Save to store its path."
         )
