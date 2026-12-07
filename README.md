@@ -4,6 +4,8 @@ Metric is an offline desktop tool for measuring planar objects in photos. Set a 
 
 Metric targets Windows x86-64, with Linux as a secondary platform. It runs locally on the CPU and keeps your images and sessions on disk.
 
+Maintained by [HymanCodes](https://github.com/hymandot).
+
 ## Start the application
 
 **Windows portable build.** Download the `Metric-1.0.0-Windows-x64` artifact from a successful GitHub Actions run. Extract the ZIP and open `Metric/Metric.exe`. Keep the `_internal` directory beside the executable. This package includes Python and Qt.

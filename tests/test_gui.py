@@ -121,6 +121,13 @@ def test_full_gui_workflow_with_drag_drop_and_saved_exports(tmp_path, app, monke
         assert exported.width / exported.height == pytest.approx(100 / 60, rel=0.02)
     window.open_session(session_path)
     assert window.state.unit == "in" and len(window.state.annotations) == 2
+    relocated = photo_path.rename(tmp_path / "relocated.png")
+    monkeypatch.setattr(QFileDialog, "getOpenFileName", lambda *args: (str(relocated), ""))
+    window.open_session(session_path)
+    assert window.photo.path == relocated
+    assert window.saved_state is not window.state
+    assert window.save()
+    assert read_session(session_path)[0].path == relocated
     QTest.mouseClick(window.cards[line.id], LEFT)
     QTest.mouseClick(window.delete_button, LEFT)
     assert len(window.state.annotations) == 1
