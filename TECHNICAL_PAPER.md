@@ -93,7 +93,7 @@ The largest observed area error at ±5 pixels was 1.9606%. The jitter study is c
 
 ### Processing time and memory
 
-The measurements below are from five fresh Python processes per workload on Codex Cloud. The host used Linux x86-64, Python 3.12.14, Qt’s offscreen plugin, and an AMD EPYC 9V74 CPU with a two-CPU cgroup quota and an 8 GiB cgroup memory limit. OpenCV and BLAS were configured for one worker thread. Timing uses a monotonic wall clock. Startup starts at worker entry before GUI and numerical imports and ends after the first sample window render. The separate parent timer includes subprocess creation, interpreter startup, and shutdown. Memory is the Linux process high-water resident set (VmHWM) after exec. The 32 MP fixture is an 8,000 × 4,000 uncompressed RGB TIFF. The raw report includes every run.
+The measurements below are from five fresh Python processes per workload on a hosted Linux system. The host used Linux x86-64, Python 3.12.14, Qt’s offscreen plugin, and an AMD EPYC 9V74 CPU with a two-CPU cgroup quota and an 8 GiB cgroup memory limit. OpenCV and BLAS were configured for one worker thread. Timing uses a monotonic wall clock. Startup starts at worker entry before GUI and numerical imports and ends after the first sample window render. The separate parent timer includes subprocess creation, interpreter startup, and shutdown. Memory is the Linux process high-water resident set (VmHWM) after exec. The 32 MP fixture is an 8,000 × 4,000 uncompressed RGB TIFF. The raw report includes every run.
 
 | Workload | Median time | Median peak RSS |
 | --- | ---: | ---: |

@@ -35,7 +35,7 @@ Add an image or session path to open it at launch. Use `--blank` to skip the sam
 3. **Measure.** Choose Line, Polyline, Angle, or Polygon. Select an existing annotation to drag its vertices, rename it, edit exact pixel coordinates, or delete it.
 4. **Save and export.** Save a `.metric.json` session, export measurement values and status to CSV, or export the active view and its measurements to PNG.
 
-See [Quick start](QUICK_START.md) for click-by-click instructions and shortcuts.
+For four-point calibration, place the upper-left, upper-right, lower-right, then lower-left corners of the reference. In **Rectified** view, verify the reference crop before measuring. See the [desktop quick-start guide](QUICK_START.md) for shortcuts.
 
 ## Viewing and data
 
@@ -66,6 +66,10 @@ python -m scripts.package
 
 Build on the target operating system. The packaging command uses PyInstaller, smoke-tests the executable offscreen, copies notices and guides, and creates a portable ZIP on Windows or a native tar.gz archive on Linux in `dist/`. The GitHub Actions workflow runs tests, scientific validation, and benchmarks on Ubuntu and native Windows runners. The Windows job uploads the checked portable ZIP. Linux binaries depend on the host’s compatible glibc and desktop libraries. The application uses deterministic analytical coordinates for the synthetic validation. The `metric/assets/` directory includes paired scenes and sessions for both perspective and two-point measurements. Regenerate the examples with `python -m scripts.generate_example`. Asset typography can vary with platform fonts.
 
+## Technology
+
+Metric uses PySide6 for the desktop, OpenCV for image rectification, and NumPy for numerical operations. The two-point calibration computes a physical scale. The four-point workflow uses a planar homography to rectify a known rectangle and map image pixels to its physical plane.
+
 ## Project map
 
 | Location | Responsibility |
@@ -75,7 +79,7 @@ Build on the target operating system. The packaging command uses PyInstaller, sm
 | `metric/viewport.py`, `metric/canvas.py`, `metric/overlay.py` | Viewport transforms, editing gestures, and annotation drawing |
 | `metric/session.py`, `metric/exporting.py`, `metric/png_export.py` | Undo history, versioned sessions, CSV, and PNG |
 | `metric/window.py`, `metric/widgets.py`, `metric/theme.py` | The single-window desktop interface |
-| `tests/`, `scripts/`, `results/` | Regression tests, reproduction commands, and Cloud measurements |
+| `tests/`, `scripts/`, `results/` | Regression tests, reproduction scripts, and recorded measurements |
 | `.github/workflows/metric.yml` | Linux and Windows verification and Windows artifact packaging |
 
 [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
